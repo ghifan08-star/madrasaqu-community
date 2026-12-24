@@ -1,0 +1,362 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased text-slate-800 bg-[#F1F5F9] font-sans;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  html.dark body {
+    @apply text-slate-100 bg-slate-950;
+  }
+
+  /* Universal clean styling for dropdown selects with custom crisp Chevron */
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.1em 1.1em;
+    padding-right: 2.25rem !important;
+  }
+
+  html.dark select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  }
+
+  /* Global Dark Mode Support for Tables */
+  html.dark table thead {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+  }
+
+  html.dark table thead th {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+  }
+
+  html.dark table tbody tr {
+    border-color: #334155;
+    color: #cbd5e1;
+  }
+
+  html.dark table tbody tr:hover {
+    background-color: rgba(30, 41, 59, 0.6);
+  }
+
+  html.dark table tbody td {
+    border-color: #334155;
+    color: #cbd5e1;
+  }
+
+  /* Universal Dark Mode Input & Form Elements */
+  html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+  html.dark select,
+  html.dark textarea {
+    background-color: #1e293b;
+    border-color: #334155;
+    color: #f8fafc;
+  }
+
+  html.dark input::placeholder,
+  html.dark textarea::placeholder {
+    color: #64748b;
+  }
+}
+
+/* Universal Dark Mode Fallback Utilities for Monorepo Modules */
+@layer utilities {
+  html.dark .bg-white {
+    background-color: #0f172a;
+  }
+
+  html.dark .bg-slate-50 {
+    background-color: #1e293b;
+  }
+
+  html.dark .bg-slate-100 {
+    background-color: #1e293b;
+  }
+
+  html.dark .border-slate-100,
+  html.dark .border-slate-200,
+  html.dark .border-slate-300 {
+    border-color: #334155;
+  }
+
+  html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+  html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+  html.dark .divide-slate-300 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #334155;
+  }
+
+  html.dark .text-slate-900,
+  html.dark .text-slate-800 {
+    color: #f8fafc;
+  }
+
+  html.dark .text-slate-700,
+  html.dark .text-slate-600 {
+    color: #cbd5e1;
+  }
+
+  html.dark .text-slate-500 {
+    color: #94a3b8;
+  }
+
+  html.dark .hover\:bg-slate-50:hover,
+  html.dark .hover\:bg-slate-100:hover {
+    background-color: #1e293b;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* TailAdmin Clean White & Modern Dark Card Design System */
+@layer components {
+  .card-clean {
+    @apply bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-theme-xs transition-colors duration-150;
+  }
+
+  .card-clean-hover {
+    @apply bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-theme-xs hover:shadow-theme-md hover:border-blue-200 dark:hover:border-blue-700/60 transition-all duration-150;
+  }
+
+  /* Accordion item styles */
+  .sidebar-menu-btn {
+    @apply flex items-center justify-between w-full px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150;
+  }
+
+  .sidebar-subitem-btn {
+    @apply flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-xs transition-all duration-150;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Sidebar Ultra-Thin Auto-Hide Scrollbar */
+.sidebar-scroll-container {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.3s ease;
+}
+
+.sidebar-scroll-container.is-scrolling {
+  scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+}
+
+.sidebar-scroll-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll-container::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+  transition: background 0.3s ease;
+}
+
+.sidebar-scroll-container.is-scrolling::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+.sidebar-scroll-container.is-scrolling::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+html.dark .sidebar-scroll-container.is-scrolling {
+  scrollbar-color: rgba(71, 85, 105, 0.6) transparent;
+}
+
+html.dark .sidebar-scroll-container.is-scrolling::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.6);
+}
+
+html.dark .sidebar-scroll-container.is-scrolling::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.8);
+}
+
+/* Smooth Accordion Expansion */
+@keyframes accordionDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    max-height: 800px;
+    transform: translateY(0);
+  }
+}
+
+.accordion-animate-down {
+  animation: accordionDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+dialog.workspace-palette:modal { overscroll-behavior: contain; }
+dialog.workspace-palette::backdrop { overflow: hidden; overscroll-behavior: contain; }
+
+/* 05B: one workspace, with layout chosen by account preference or viewport. */
+.workspace-shell[data-layout="mobile"] .workspace-sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 50;
+  width: min(18rem, 85vw); max-width: 85vw; height: 100dvh; margin: 0;
+  flex: none; transform: translateX(-100%);
+}
+.workspace-shell[data-layout="mobile"] .workspace-sidebar[data-open="true"] { transform: translateX(0); }
+.workspace-shell[data-layout="mobile"] .workspace-mobile-backdrop { display: block; }
+.workspace-shell[data-layout="mobile"] .workspace-sidebar-toggle { display: none; }
+.workspace-shell[data-layout="mobile"] .workspace-mobile-only { display: block; }
+.workspace-shell[data-layout="desktop"] .workspace-sidebar {
+  position: relative; inset: auto; z-index: 20; transform: none;
+  height: calc(100dvh - 1.5rem); margin: .75rem 0 .75rem .75rem;
+  max-width: none; flex: none;
+  transition: width .3s ease;
+}
+.workspace-shell[data-layout="desktop"] .workspace-sidebar[data-collapsed="true"] { width: 76px; }
+.workspace-shell[data-layout="desktop"] .workspace-sidebar[data-collapsed="false"] { width: 256px; }
+.workspace-shell[data-layout="desktop"] .workspace-sidebar-toggle { display: flex; }
+.workspace-shell[data-layout="desktop"] .workspace-mobile-backdrop { display: none; }
+.workspace-shell[data-layout="desktop"] .workspace-mobile-only { display: none; }
+.workspace-mobile-bar { padding-bottom: max(.25rem, env(safe-area-inset-bottom, 0px)); }
+.workspace-mobile-action {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 48px; gap: 2px; border-radius: .75rem;
+  color: #475569; font-size: .7rem;
+}
+.workspace-mobile-action:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
+.workspace-mobile-action:active { background: #dbeafe; }
+.dark .workspace-mobile-action { color: #cbd5e1; }
+.workspace-module-scroll { scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
+.workspace-table-scroll { max-inline-size: 100%; overflow-x: auto; }
+.workspace-table-scroll > table { min-inline-size: 44rem; }
+.workspace-desktop-on-phone header { height: auto; min-height: 4rem; flex-wrap: wrap; padding-block: .5rem; }
+@media (prefers-reduced-motion: reduce) {
+  .workspace-shell[data-layout="desktop"] .workspace-sidebar { transition: none; }
+}
+@media print {
+  @page timetable-landscape {
+    size: A4 landscape;
+    margin: 14mm 10mm;
+  }
+  /* Apply the named page to the full active workspace so wrappers cannot
+     create an extra portrait page. Inactive tabs remain mounted. */
+  html:has(main > .flex .timetable-print-area) {
+    page: timetable-landscape;
+  }
+  .workspace-shell, .workspace-shell > div, .workspace-shell main,
+  .workspace-shell main > .flex, .workspace-module-scroll {
+    display: block !important;
+    transform: none !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  .student-schedule, .ledger-document, .exam-analysis {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .student-schedule > :not(.timetable-print-area),
+  :is(.timetable-print-area, .ledger-document, .exam-analysis) :is(button, svg, input, select),
+  .ledger-document tr > :last-child {
+    display: none !important;
+  }
+  :is(.timetable-print-area, .ledger-document, .report-document, .exam-analysis) {
+    color-scheme: light;
+    overflow-wrap: anywhere;
+    margin: 0 !important;
+  }
+  :is(.timetable-print-area, .ledger-document, .report-document, .exam-analysis) * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+  :is(.timetable-print-area, .ledger-document, .report-document, .exam-analysis) thead {
+    display: table-header-group;
+  }
+  :is(.timetable-print-area, .ledger-document, .report-document, .exam-analysis) tr,
+  .report-document > .grid {
+    break-inside: avoid;
+  }
+  :is(.timetable-print-area, .ledger-document, .exam-analysis) :is(td, th) {
+    padding: 4px !important;
+    height: auto !important;
+    border: 1px solid #999;
+    font-size: 11px;
+  }
+  .timetable-print-area table { border-collapse: separate; border-spacing: 0; }
+  .timetable-print-area :is(th, td) { border-width: 0 1px 1px 0; }
+  .timetable-print-area tr > :first-child { border-left-width: 1px; }
+  .timetable-print-area th { border-top-width: 1px; }
+  .timetable-print-area td > div {
+    height: auto;
+    padding: 1px;
+    border: none;
+  }
+  .timetable-print-area td * { margin-block: 0 !important; line-height: 1.25; }
+  .timetable-print-area td:first-child { width: 110px; }
+  @page academic-portrait { size: A4; margin: 12mm; }
+  html:has(main > .flex :is(.report-document, .ledger-document, .exam-analysis)) {
+    page: academic-portrait;
+  }
+  .report-document table :is(th, td) { padding-inline: 6px; }
+  .report-document th { overflow-wrap: normal; letter-spacing: normal; }
+  .ledger-document table { table-layout: fixed; width: 100%; }
+  .ledger-document th { width: auto !important; }
+  .ledger-document th:nth-child(3) { width: 22% !important; }
+  .workspace-shell,
+  .workspace-shell > div {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  .workspace-sidebar,
+  .workspace-mobile-bar,
+  .workspace-mobile-backdrop {
+    display: none !important;
+  }
+}
+
+.report-identity p {
+  display: grid;
+  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+  gap: .5rem;
+  overflow-wrap: anywhere;
+}
+.report-identity p > span { width: auto; }
